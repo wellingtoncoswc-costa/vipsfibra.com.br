@@ -27,7 +27,7 @@ export default function Coverage() {
             <div key={city.name} className="bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 transition-colors">
               <div className="flex items-center justify-between mb-2">
                 <span className="font-display font-semibold text-white">{city.name}</span>
-                <span className="w-2.5 h-2.5 rounded-full bg-brand-green animate-pulse" />
+                <span className="w-2.5 h-2.5 rounded-full bg-brand-green motion-safe:animate-pulse" />
               </div>
               <span className="text-brand-green text-xs font-medium">Disponível</span>
               <p className="text-white/40 text-xs mt-0.5">{city.type}</p>

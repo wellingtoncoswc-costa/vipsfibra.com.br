@@ -62,7 +62,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full grid lg:grid-cols-[1fr_auto] items-center gap-10">
           <div className="max-w-2xl">
             <span className="hero-in inline-flex items-center gap-2 bg-brand-green/10 border border-brand-green/30 rounded-full px-4 py-1.5 mb-6 text-brand-green text-sm font-medium">
-              <span className="w-2 h-2 rounded-full bg-brand-green animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-brand-green motion-safe:animate-pulse" />
               {homeOffer.eyebrow}
             </span>
             <h1
