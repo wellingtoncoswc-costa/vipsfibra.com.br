@@ -4,6 +4,7 @@ import InternetFibra from './pages/InternetFibra'
 import Movel from './pages/Movel'
 import VipsMais from './pages/VipsMais'
 import InternetRural from './pages/InternetRural'
+import Cobertura from './pages/Cobertura'
 
 export type RouteMeta = {
   path: string
@@ -42,5 +43,11 @@ export const routes: RouteMeta[] = [
     title: "Internet Rural — Vip's Fibra",
     description: "Internet rural da Vip's Fibra: tecnologia wireless ponto-a-ponto para fazendas, sítios e comunidades do extremo sul da Bahia.",
     Component: InternetRural,
+  },
+  {
+    path: '/cobertura',
+    title: "Cobertura — Vip's Fibra",
+    description: "Veja as cidades e localidades com cobertura da Vip's Fibra: Itabela, Barra Velha, Caraíva e mais.",
+    Component: Cobertura,
   },
 ]
