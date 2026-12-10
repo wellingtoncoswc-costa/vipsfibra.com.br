@@ -21,7 +21,8 @@ function writePage(outDir, html, title, description, canonicalPath) {
 for (const route of routes) {
   const { html } = render(route.path)
   const outDir = route.path === '/' ? clientDir : path.join(clientDir, route.path)
-  const canonicalPath = route.path === '/' ? '' : route.path
+  // Apache serves each route from its directory and redirects /rota to /rota/, so canonical URLs end in a slash.
+  const canonicalPath = route.path === '/' ? '/' : `${route.path}/`
   writePage(outDir, html, route.title, route.description, canonicalPath)
 }
 
@@ -35,7 +36,7 @@ writePage(
 )
 
 const urlEntries = routes
-  .map((r) => `  <url><loc>${SITE_URL}${r.path === '/' ? '' : r.path}</loc></url>`)
+  .map((r) => `  <url><loc>${SITE_URL}${r.path === '/' ? '/' : `${r.path}/`}</loc></url>`)
   .join('\n')
 fs.writeFileSync(
   path.join(clientDir, 'sitemap.xml'),

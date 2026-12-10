@@ -112,7 +112,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <p className="text-white/40 text-xs">© {new Date().getFullYear()} Vip's Fibra. Todos os direitos reservados.</p>
+          <p className="text-white/40 text-xs">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Vip's Fibra. Todos os direitos reservados.</p>
           <p className="text-white/30 text-xs">Itabela, Bahia — Brasil</p>
         </div>
       </div>
