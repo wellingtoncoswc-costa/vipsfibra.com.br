@@ -22,8 +22,25 @@ function DropdownNav({ label, items }: { label: string; items: { label: string; 
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <button className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors flex items-center gap-1">
+    <div
+      className="relative"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+      onFocus={() => setOpen(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false)
+      }}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false)
+      }}
+    >
+      <button
+        type="button"
+        aria-haspopup="true"
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors flex items-center gap-1"
+      >
         {label}
         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
@@ -42,6 +59,7 @@ function DropdownNav({ label, items }: { label: string; items: { label: string; 
                 href={item.to}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
                 className="block px-4 py-2.5 text-sm text-brand-navy hover:bg-brand-cream transition-colors"
               >
                 {item.label}
@@ -50,6 +68,7 @@ function DropdownNav({ label, items }: { label: string; items: { label: string; 
               <Link
                 key={item.label}
                 to={item.to}
+                onClick={() => setOpen(false)}
                 className="block px-4 py-2.5 text-sm text-brand-navy hover:bg-brand-cream transition-colors"
               >
                 {item.label}
