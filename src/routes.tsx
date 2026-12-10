@@ -5,6 +5,7 @@ import Movel from './pages/Movel'
 import VipsMais from './pages/VipsMais'
 import InternetRural from './pages/InternetRural'
 import Cobertura from './pages/Cobertura'
+import Atendimento from './pages/Atendimento'
 
 export type RouteMeta = {
   path: string
@@ -49,5 +50,11 @@ export const routes: RouteMeta[] = [
     title: "Cobertura — Vip's Fibra",
     description: "Veja as cidades e localidades com cobertura da Vip's Fibra: Itabela, Barra Velha, Caraíva e mais.",
     Component: Cobertura,
+  },
+  {
+    path: '/atendimento',
+    title: "Atendimento — Vip's Fibra",
+    description: "Fale com a Vip's Fibra pelo WhatsApp, 0800, e-mail ou visite-nos. Acesse a Central do Assinante, teste de velocidade e TV Play.",
+    Component: Atendimento,
   },
 ]
