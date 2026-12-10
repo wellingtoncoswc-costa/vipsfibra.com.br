@@ -1,27 +1,22 @@
+import { Routes, Route } from 'react-router-dom'
 import Header from './components/Header'
-import Hero from './components/Hero'
-import Plans from './components/Plans'
-import WhyVips from './components/WhyVips'
-import Coverage from './components/Coverage'
-import TvPlay from './components/TvPlay'
-import PlayHubApps from './components/PlayHubApps'
-import Rural from './components/Rural'
-import Testimonials from './components/Testimonials'
 import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
+import NotFound from './pages/NotFound'
+import { routes } from './routes'
 
 export default function App() {
   return (
     <>
       <Header />
-      <Hero />
-      <Plans />
-      <WhyVips />
-      <Coverage />
-      <TvPlay />
-      <PlayHubApps />
-      <Rural />
-      <Testimonials />
+      <main>
+        <Routes>
+          {routes.map(({ path, Component }) => (
+            <Route key={path} path={path} element={<Component />} />
+          ))}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
       <Footer />
       <FloatingWhatsApp />
     </>
