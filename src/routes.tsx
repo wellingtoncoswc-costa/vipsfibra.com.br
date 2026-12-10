@@ -3,6 +3,7 @@ import Home from './pages/Home'
 import InternetFibra from './pages/InternetFibra'
 import Movel from './pages/Movel'
 import VipsMais from './pages/VipsMais'
+import InternetRural from './pages/InternetRural'
 
 export type RouteMeta = {
   path: string
@@ -35,5 +36,11 @@ export const routes: RouteMeta[] = [
     title: "Vips Mais: TV Play, Apps e DigiLivro — Vip's Fibra",
     description: "Vip's TV Play com 90+ canais, +40 apps inclusos na plataforma PlayHub e DigiLivro. Tudo incluso no seu plano Vip's Fibra.",
     Component: VipsMais,
+  },
+  {
+    path: '/internet-rural',
+    title: "Internet Rural — Vip's Fibra",
+    description: "Internet rural da Vip's Fibra: tecnologia wireless ponto-a-ponto para fazendas, sítios e comunidades do extremo sul da Bahia.",
+    Component: InternetRural,
   },
 ]
