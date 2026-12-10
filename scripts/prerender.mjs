@@ -8,10 +8,11 @@ const template = fs.readFileSync(path.join(clientDir, 'index.html'), 'utf-8')
 
 function writePage(outDir, html, title, description, canonicalPath) {
   const page = template
-    .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
-    .replace(/<meta name="description" content=".*?"\s*\/>/, `<meta name="description" content="${description}" />`)
-    .replace('<!--app-head-->', `<link rel="canonical" href="${SITE_URL}${canonicalPath}" />`)
-    .replace('<!--app-html-->', html)
+    // Replacer functions keep `$&`, `$'` etc. in page text from being read as replacement patterns.
+    .replace(/<title>.*?<\/title>/, () => `<title>${title}</title>`)
+    .replace(/<meta name="description" content=".*?"\s*\/>/, () => `<meta name="description" content="${description}" />`)
+    .replace('<!--app-head-->', () => `<link rel="canonical" href="${SITE_URL}${canonicalPath}" />`)
+    .replace('<!--app-html-->', () => html)
 
   fs.mkdirSync(outDir, { recursive: true })
   fs.writeFileSync(path.join(outDir, 'index.html'), page)
