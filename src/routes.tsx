@@ -2,6 +2,7 @@ import type { ComponentType } from 'react'
 import Home from './pages/Home'
 import InternetFibra from './pages/InternetFibra'
 import Movel from './pages/Movel'
+import VipsMais from './pages/VipsMais'
 
 export type RouteMeta = {
   path: string
@@ -28,5 +29,11 @@ export const routes: RouteMeta[] = [
     title: "Planos de Celular — Vip's Móvel",
     description: "Conheça os planos de celular da Vip's Móvel: franquias de 10 GB a 80 GB a partir de R$ 39,99/mês.",
     Component: Movel,
+  },
+  {
+    path: '/vips-mais',
+    title: "Vips Mais: TV Play, Apps e DigiLivro — Vip's Fibra",
+    description: "Vip's TV Play com 90+ canais, +40 apps inclusos na plataforma PlayHub e DigiLivro. Tudo incluso no seu plano Vip's Fibra.",
+    Component: VipsMais,
   },
 ]
