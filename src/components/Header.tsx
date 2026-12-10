@@ -1,7 +1,66 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
+import { waLink, WA_MESSAGES } from '../data/contacts'
+import { LINKS } from '../data/links'
 
-const WA_NUMBER = '5573982297576'
-const WA_LINK = `https://wa.me/${WA_NUMBER}?text=Olá!%20Gostaria%20de%20assinar%20um%20plano%20Vip's%20Fibra.`
+const PARA_VOCE = [
+  { label: 'Internet Fibra', to: '/internet-fibra' },
+  { label: 'Planos de Celular', to: '/movel' },
+  { label: 'Vips Mais', to: '/vips-mais' },
+  { label: 'Internet Rural', to: '/internet-rural' },
+]
+
+const ATENDIMENTO = [
+  { label: 'Fale conosco', to: '/atendimento', external: false },
+  { label: 'Central do Assinante', to: LINKS.sgpCentral, external: true },
+  { label: '2ª via', to: LINKS.sgpCentral, external: true },
+  { label: 'Teste de velocidade', to: LINKS.speedtest, external: true },
+  { label: 'Portal do Colaborador', to: LINKS.colaborador, external: true },
+]
+
+function DropdownNav({ label, items }: { label: string; items: { label: string; to: string; external?: boolean }[] }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="relative" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors flex items-center gap-1">
+        {label}
+        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+        </svg>
+      </button>
+      <div
+        className={`absolute top-full left-1/2 -translate-x-1/2 pt-3 transition-all ${
+          open ? 'opacity-100 visible translate-y-0' : 'opacity-0 invisible -translate-y-1'
+        }`}
+      >
+        <div className="bg-white rounded-xl shadow-xl py-2 min-w-[220px]">
+          {items.map((item) =>
+            item.external ? (
+              <a
+                key={item.label}
+                href={item.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-4 py-2.5 text-sm text-brand-navy hover:bg-brand-cream transition-colors"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="block px-4 py-2.5 text-sm text-brand-navy hover:bg-brand-cream transition-colors"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
@@ -13,107 +72,139 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const navLinks = [
-    { label: 'Planos', href: '#planos' },
-    { label: 'Cobertura', href: '#cobertura' },
-    { label: 'TV Play', href: '#tvplay' },
-    { label: 'Contato', href: '#contato' },
-  ]
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-brand-navy shadow-lg shadow-brand-navy/30 py-3'
-          : 'bg-transparent py-5'
+        scrolled ? 'bg-brand-navy shadow-lg shadow-brand-navy/30 py-3' : 'bg-transparent py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        {/* Logo */}
-        <a href="#" className="flex items-center">
-          <img
-            src="/logo-white.png"
-            alt="Vip's Fibra"
-            className="h-12 w-auto"
-          />
-        </a>
+        <Link to="/" className="flex items-center">
+          <img src="/logo-white.png" alt="Vip's Fibra" className="h-12 w-auto" />
+        </Link>
 
-        {/* Desktop nav */}
         <nav className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
+          <Link to="/" className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors">
+            Início
+          </Link>
+          <DropdownNav label="Para você" items={PARA_VOCE} />
+          <Link to="/cobertura" className="text-white/80 hover:text-brand-green font-medium text-sm transition-colors">
+            Cobertura
+          </Link>
+          <DropdownNav label="Atendimento" items={ATENDIMENTO} />
         </nav>
 
-        {/* Desktop CTA */}
         <div className="hidden md:flex items-center gap-3">
           <a
-            href="https://vipsfibra.sgp.net.br/accounts/central/login"
+            href={LINKS.sgpCentral}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white/70 hover:text-white text-sm font-medium transition-colors"
+            className="bg-brand-navy-mid text-white font-semibold text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity"
           >
             Central do Assinante
           </a>
           <a
-            href={WA_LINK}
+            href={waLink(WA_MESSAGES.assinar)}
             target="_blank"
             rel="noopener noreferrer"
-            className="gradient-green text-white font-semibold text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity shadow-lg shadow-brand-green/30"
+            className="gradient-green text-brand-navy font-semibold text-sm px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity shadow-lg shadow-brand-green/30"
           >
             Assine Já
           </a>
         </div>
 
-        {/* Mobile hamburger */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="md:hidden text-white p-2"
-          aria-label="Menu"
-        >
-          <div className={`w-6 h-0.5 bg-white mb-1.5 transition-all ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-          <div className={`w-6 h-0.5 bg-white mb-1.5 transition-all ${menuOpen ? 'opacity-0' : ''}`} />
-          <div className={`w-6 h-0.5 bg-white transition-all ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+        <button onClick={() => setMenuOpen(true)} className="md:hidden text-white p-2" aria-label="Abrir menu">
+          <div className="w-6 h-0.5 bg-white mb-1.5" />
+          <div className="w-6 h-0.5 bg-white mb-1.5" />
+          <div className="w-6 h-0.5 bg-white" />
         </button>
       </div>
 
-      {/* Mobile menu */}
+      {/* Mobile side panel */}
       <div
-        className={`md:hidden transition-all duration-300 overflow-hidden ${
-          menuOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+        className={`md:hidden fixed inset-0 z-50 transition-opacity ${
+          menuOpen ? 'opacity-100 visible' : 'opacity-0 invisible'
         }`}
       >
-        <nav className="bg-brand-navy border-t border-white/10 px-4 py-4 flex flex-col gap-1">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
+        <div className="absolute inset-0 bg-black/50" onClick={() => setMenuOpen(false)} />
+        <nav
+          className={`absolute top-0 right-0 h-full w-72 bg-brand-navy p-6 flex flex-col gap-1 transition-transform duration-300 ${
+            menuOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
+        >
+          <button onClick={() => setMenuOpen(false)} className="self-end text-white p-2 mb-4" aria-label="Fechar menu">
+            ✕
+          </button>
+
+          <Link to="/" onClick={() => setMenuOpen(false)} className="text-white/90 font-medium py-2.5 px-3 rounded-lg hover:bg-white/10">
+            Início
+          </Link>
+
+          <span className="text-white/40 text-xs uppercase tracking-wider mt-3 px-3">Para você</span>
+          {PARA_VOCE.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
               onClick={() => setMenuOpen(false)}
-              className="text-white/80 hover:text-brand-green font-medium py-2.5 px-3 rounded-lg hover:bg-white/5 transition-colors"
+              className="text-white/90 font-medium py-2.5 px-3 rounded-lg hover:bg-white/10"
             >
-              {link.label}
-            </a>
+              {item.label}
+            </Link>
           ))}
-          <div className="mt-3 pt-3 border-t border-white/10 flex flex-col gap-2">
+
+          <Link
+            to="/cobertura"
+            onClick={() => setMenuOpen(false)}
+            className="text-white/90 font-medium py-2.5 px-3 rounded-lg hover:bg-white/10 mt-3"
+          >
+            Cobertura
+          </Link>
+
+          <span className="text-white/40 text-xs uppercase tracking-wider mt-3 px-3">Atendimento</span>
+          {ATENDIMENTO.map((item) =>
+            item.external ? (
+              <a
+                key={item.label}
+                href={item.to}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-white/90 font-medium py-2.5 px-3 rounded-lg hover:bg-white/10"
+              >
+                {item.label}
+              </a>
+            ) : (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMenuOpen(false)}
+                className="text-white/90 font-medium py-2.5 px-3 rounded-lg hover:bg-white/10"
+              >
+                {item.label}
+              </Link>
+            )
+          )}
+
+          <div className="mt-6 pt-4 border-t border-white/10 flex flex-col gap-2">
             <a
-              href="https://vipsfibra.sgp.net.br/accounts/central/login"
+              href={LINKS.sgpCentral}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white/70 text-sm py-2 px-3"
+              className="bg-brand-navy-mid text-white font-semibold text-sm px-5 py-3 rounded-full text-center"
             >
               Central do Assinante
             </a>
             <a
-              href={WA_LINK}
+              href={waLink(WA_MESSAGES.assinar)}
               target="_blank"
               rel="noopener noreferrer"
-              className="gradient-green text-white font-semibold text-sm px-5 py-3 rounded-full text-center"
+              className="gradient-green text-brand-navy font-semibold text-sm px-5 py-3 rounded-full text-center"
             >
               Assine Já
             </a>
