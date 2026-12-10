@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { CONTACTS, waLink, WA_MESSAGES } from '../data/contacts'
 import { LINKS } from '../data/links'
 import WhatsAppIcon from './shared/WhatsAppIcon'
+import BrandLogo from './shared/BrandLogo'
 
 export default function Footer() {
   return (
@@ -9,9 +10,8 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="lg:col-span-1">
-            <div className="mb-4">
-              <img src="/logo-white.png" alt="Vip's Fibra" className="h-16 w-auto mb-2" />
-              <p className="text-white/40 text-xs tracking-wide">A Internet da Sua Confiança</p>
+            <div className="mb-5">
+              <BrandLogo className="h-24" />
             </div>
             <p className="text-white/60 text-sm leading-relaxed mb-5">
               O provedor de internet que mais cresce no litoral sul da Bahia. Fibra óptica real para quem merece o melhor.

@@ -1,7 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { waLink, WA_MESSAGES } from '../data/contacts'
 import { LINKS } from '../data/links'
+import BrandLogo from './shared/BrandLogo'
 
 const PARA_VOCE = [
   { label: 'Internet Fibra', to: '/internet-fibra' },
@@ -81,7 +82,12 @@ function DropdownNav({ label, items }: { label: string; items: { label: string; 
   )
 }
 
+// Pages whose first section is dark, so the header can stay transparent over it at the top.
+const DARK_TOP_ROUTES = ['/', '/internet-fibra', '/movel', '/internet-rural', '/cobertura']
+
 export default function Header() {
+  const { pathname } = useLocation()
+  const normalizedPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -101,12 +107,18 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-brand-navy shadow-lg shadow-brand-navy/30 py-3' : 'bg-transparent py-5'
+        scrolled
+          ? 'bg-brand-navy shadow-lg shadow-brand-navy/30 py-2'
+          : DARK_TOP_ROUTES.includes(normalizedPath)
+            ? 'bg-transparent py-4'
+            : 'bg-brand-navy py-4'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
         <Link to="/" className="flex items-center">
-          <img src="/logo-white.png" alt="Vip's Fibra" className="h-12 w-auto" />
+          <BrandLogo
+            className={`transition-all duration-300 ${scrolled ? 'h-12 sm:h-14' : 'h-14 sm:h-[4.5rem]'}`}
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
