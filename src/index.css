@@ -72,3 +72,86 @@
     box-shadow: 0 20px 40px -8px rgba(0, 212, 55, 0.2), 0 8px 16px -4px rgba(15, 37, 87, 0.15);
   }
 }
+
+/* ---- Hero and header motion (all of it is skipped under prefers-reduced-motion) ---- */
+.fiber-pulse {
+  stroke-dasharray: 90 910;
+  stroke-dashoffset: 1000;
+  opacity: 0;
+}
+
+.hero-in {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fiber-pulse {
+    opacity: 0.9;
+    animation: fiber-travel 8s linear infinite;
+  }
+
+  .hero-glow-a {
+    animation: glow-drift-a 14s ease-in-out infinite alternate;
+  }
+
+  .hero-glow-b {
+    animation: glow-drift-b 18s ease-in-out infinite alternate;
+  }
+
+  .signal-ring {
+    animation: signal-ping 3.9s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .orbit {
+    animation: orbit-spin 24s linear infinite;
+  }
+
+  .emblem-float {
+    animation: emblem-float 6s ease-in-out infinite;
+  }
+
+  .hero-in {
+    animation: hero-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .header-shine {
+    background-size: 200% 100%;
+    animation: header-shine 6s linear infinite;
+  }
+}
+
+@keyframes fiber-travel {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes glow-drift-a {
+  to { transform: translate(-60px, 50px) scale(1.1); }
+}
+
+@keyframes glow-drift-b {
+  to { transform: translate(80px, -40px) scale(1.05); }
+}
+
+@keyframes signal-ping {
+  0% { transform: scale(0.85); opacity: 0.7; }
+  100% { transform: scale(1.35); opacity: 0; }
+}
+
+@keyframes orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes emblem-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes header-shine {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

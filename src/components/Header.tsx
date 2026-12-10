@@ -114,8 +114,13 @@ export default function Header() {
             : 'bg-brand-navy py-4'
       }`}
     >
+      <div
+        className="header-shine absolute bottom-0 left-0 right-0 h-px opacity-60"
+        style={{ backgroundImage: 'linear-gradient(90deg, transparent, #00D437 50%, transparent)' }}
+        aria-hidden="true"
+      />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between">
-        <Link to="/" className="flex items-center">
+        <Link to="/" className="hero-in flex items-center">
           <BrandLogo
             className={`transition-all duration-300 ${scrolled ? 'h-12 sm:h-14' : 'h-14 sm:h-[4.5rem]'}`}
           />

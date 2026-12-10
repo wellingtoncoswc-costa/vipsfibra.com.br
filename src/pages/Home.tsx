@@ -8,6 +8,8 @@ import ServiceCard from '../components/shared/ServiceCard'
 import ShortcutCard from '../components/shared/ShortcutCard'
 import PromoBlock from '../components/shared/PromoBlock'
 import FiberGraphic from '../components/shared/FiberGraphic'
+import HeroBackdrop from '../components/shared/HeroBackdrop'
+import HeroEmblem from '../components/shared/HeroEmblem'
 import WhatsAppIcon from '../components/shared/WhatsAppIcon'
 
 const SERVICES = [
@@ -50,38 +52,41 @@ const SERVICES = [
 ]
 
 export default function Home() {
-  const heroRef = useScrollReveal()
   const coverageRef = useScrollReveal()
 
   return (
     <>
       {/* Hero */}
-      <section className="gradient-hero min-h-[70vh] flex items-center relative overflow-hidden pt-28 pb-16">
-        <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div
-            className="absolute inset-0 opacity-5"
-            style={{ backgroundImage: 'radial-gradient(circle, #00D437 1px, transparent 1px)', backgroundSize: '32px 32px' }}
-          />
-        </div>
-        <div ref={heroRef as React.RefObject<HTMLDivElement>} className="section-reveal max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      <section className="gradient-hero min-h-[70vh] lg:min-h-[80vh] flex items-center relative overflow-hidden pt-28 pb-16">
+        <HeroBackdrop />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 w-full grid lg:grid-cols-[1fr_auto] items-center gap-10">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 bg-brand-green/10 border border-brand-green/30 rounded-full px-4 py-1.5 mb-6 text-brand-green text-sm font-medium">
+            <span className="hero-in inline-flex items-center gap-2 bg-brand-green/10 border border-brand-green/30 rounded-full px-4 py-1.5 mb-6 text-brand-green text-sm font-medium">
+              <span className="w-2 h-2 rounded-full bg-brand-green motion-safe:animate-pulse" />
               {homeOffer.eyebrow}
             </span>
-            <h1 className="font-display font-bold text-4xl sm:text-5xl text-white leading-tight mb-6">{homeOffer.title}</h1>
-            <p className="text-white/70 text-lg mb-8 max-w-xl leading-relaxed">{homeOffer.subtitle}</p>
-            <div className="flex flex-wrap gap-3">
+            <h1
+              className="hero-in font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-white leading-tight mb-6"
+              style={{ animationDelay: '0.12s' }}
+            >
+              {homeOffer.title}
+            </h1>
+            <p className="hero-in text-white/70 text-lg mb-8 max-w-xl leading-relaxed" style={{ animationDelay: '0.24s' }}>
+              {homeOffer.subtitle}
+            </p>
+            <div className="hero-in flex flex-wrap gap-3" style={{ animationDelay: '0.36s' }}>
               {homeOffer.ctas.map((cta) => (
                 <Link
                   key={cta.to}
                   to={cta.to}
-                  className="gradient-green text-brand-navy font-semibold px-6 py-3 rounded-full hover:opacity-90 transition-opacity shadow-lg shadow-brand-green/30"
+                  className="gradient-green text-brand-navy font-semibold px-6 py-3 rounded-full hover:opacity-90 hover:-translate-y-0.5 transition-all shadow-lg shadow-brand-green/30"
                 >
                   {cta.label}
                 </Link>
               ))}
             </div>
           </div>
+          <HeroEmblem className="hero-in hidden lg:block w-[22rem] xl:w-[26rem]" />
         </div>
       </section>
 
