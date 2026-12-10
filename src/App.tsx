@@ -4,8 +4,11 @@ import Footer from './components/Footer'
 import FloatingWhatsApp from './components/FloatingWhatsApp'
 import NotFound from './pages/NotFound'
 import { routes } from './routes'
+import { useLegacyHashRedirect } from './hooks/useLegacyHashRedirect'
 
 export default function App() {
+  useLegacyHashRedirect()
+
   return (
     <>
       <Header />
