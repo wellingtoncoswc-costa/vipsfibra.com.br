@@ -1,6 +1,7 @@
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import { coverageLocations } from '../data/coverage'
 import { waLink, WA_MESSAGES } from '../data/contacts'
+import CoverageCheck from './CoverageCheck'
 
 export default function Coverage() {
   const titleRef = useScrollReveal()
@@ -20,6 +21,10 @@ export default function Coverage() {
           <p className="text-white/60 max-w-xl mx-auto">
             Atendemos as principais cidades e comunidades do extremo sul da Bahia com fibra óptica de alta velocidade.
           </p>
+        </div>
+
+        <div className="mb-14">
+          <CoverageCheck />
         </div>
 
         <div ref={listRef as React.RefObject<HTMLDivElement>} className="section-reveal grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
