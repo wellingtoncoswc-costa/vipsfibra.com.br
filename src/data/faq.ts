@@ -1,6 +1,6 @@
 import { CONTACTS } from './contacts'
 import { coverageLocations } from './coverage'
-import { internetPlans, lowestInternetPrice, formatPrice } from './internetPlans'
+import { internetPlans, formatPrice } from './internetPlans'
 import { mobilePlans } from './mobilePlans'
 
 export type FaqItem = {
@@ -12,7 +12,6 @@ export type FaqItem = {
 const cities = coverageLocations.filter((l) => l.type === 'Fibra Óptica').map((l) => l.name)
 const cityList = `${cities.slice(0, -1).join(', ')} e ${cities[cities.length - 1]}`
 const fastest = Math.max(...internetPlans.map((p) => p.speed))
-const slowest = Math.min(...internetPlans.map((p) => p.speed))
 const mobileMinData = Math.min(...mobilePlans.map((p) => p.data))
 const mobileMaxData = Math.max(...mobilePlans.map((p) => p.data))
 const mobileMinPrice = Math.min(...mobilePlans.map((p) => p.price))
@@ -27,7 +26,7 @@ export const faq: FaqItem[] = [
   // Respostas tiradas do que o próprio site já mostra.
   {
     question: 'Quais são os planos de internet?',
-    answer: `Temos planos de ${slowest} Mbps a ${fastest >= 1000 ? '1 Giga' : `${fastest} Mbps`}, a partir de R$ ${formatPrice(lowestInternetPrice)} por mês. Todos incluem Wi-Fi e canais de TV.`,
+    answer: `Temos planos de fibra de até ${fastest >= 1000 ? '1 Giga' : `${fastest} Mbps`}, todos com Wi-Fi e canais de TV. Os preços de cada um estão na página Internet Fibra.`,
   },
   {
     question: 'Onde a Vip\'s Fibra atende?',

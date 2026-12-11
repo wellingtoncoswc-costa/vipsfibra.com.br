@@ -64,14 +64,16 @@ export const internetPlans: InternetPlan[] = [
  * Planos mostrados na página inicial, na ordem em que aparecem.
  * O do meio deve ser o marcado como `popular`, que ganha destaque.
  * Para trocar, use os nomes exatamente como estão acima.
+ * Regra do Wellington: o plano de R$ 69,90 não aparece na home.
  */
-export const homePlanNames = ['SMART', 'PLUS', 'GIGA']
+export const homePlanNames = ['LIGHT', 'PLUS', 'GIGA']
 
 export const homePlans: InternetPlan[] = homePlanNames
   .map((name) => internetPlans.find((p) => p.name === name))
   .filter((p): p is InternetPlan => Boolean(p))
 
-export const lowestInternetPrice = Math.min(...internetPlans.map((p) => p.price))
+/** Menor preço entre os planos da home, usado no título da seção. */
+export const homeStartingPrice = Math.min(...homePlans.map((p) => p.price))
 
 export function formatPrice(price: number): string {
   return price.toFixed(2).replace('.', ',')
