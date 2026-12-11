@@ -155,3 +155,87 @@
   from { background-position: 200% 0; }
   to { background-position: -200% 0; }
 }
+
+/* Quiz "qual plano é o meu": tudo para quando a pessoa pede menos movimento. */
+.quiz-xp-float,
+.quiz-confetti {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .quiz-step-in {
+    animation: quiz-step-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .quiz-pop {
+    animation: quiz-pop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+  }
+
+  .quiz-picked {
+    animation: quiz-picked 0.42s ease-out;
+  }
+
+  .quiz-xp-float {
+    display: inline-block;
+    animation: quiz-xp-float 0.9s ease-out forwards;
+  }
+
+  .quiz-bob {
+    animation: quiz-bob 2.4s ease-in-out infinite;
+  }
+
+  .quiz-cta {
+    animation: quiz-cta-glow 2.6s ease-in-out infinite;
+  }
+
+  .quiz-result-in {
+    animation: quiz-result-in 0.6s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+  }
+
+  .quiz-confetti {
+    display: block;
+    opacity: 0;
+    animation: quiz-confetti 1.8s cubic-bezier(0.2, 0.6, 0.4, 1) forwards;
+  }
+}
+
+@keyframes quiz-step-in {
+  from { opacity: 0; transform: translateX(28px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes quiz-pop {
+  from { opacity: 0; transform: scale(0.92) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes quiz-picked {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@keyframes quiz-xp-float {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-22px); }
+}
+
+@keyframes quiz-bob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-6deg); }
+}
+
+@keyframes quiz-cta-glow {
+  0%, 100% { box-shadow: 0 10px 25px -5px rgba(0, 212, 55, 0.3); }
+  50% { box-shadow: 0 10px 35px 0 rgba(0, 212, 55, 0.55); }
+}
+
+@keyframes quiz-result-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes quiz-confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+  100% { opacity: 0; transform: translate(var(--drift), 420px) rotate(var(--spin)); }
+}

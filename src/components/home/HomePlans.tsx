@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import PlanCard from '../shared/PlanCard'
+import QuizTeaser from '../quiz/QuizTeaser'
 import { homePlans, internetPlanWaLink, lowestInternetPrice, formatPrice } from '../../data/internetPlans'
 
 export default function HomePlans() {
@@ -32,6 +33,10 @@ export default function HomePlans() {
               index={i}
             />
           ))}
+        </div>
+
+        <div className="mt-12">
+          <QuizTeaser />
         </div>
 
         <div className="text-center mt-10">

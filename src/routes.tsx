@@ -6,6 +6,7 @@ import VipsMais from './pages/VipsMais'
 import InternetRural from './pages/InternetRural'
 import Cobertura from './pages/Cobertura'
 import Atendimento from './pages/Atendimento'
+import QualPlano from './pages/QualPlano'
 
 export type RouteMeta = {
   path: string
@@ -32,6 +33,12 @@ export const routes: RouteMeta[] = [
     title: "Planos de Celular — Vip's Móvel",
     description: "Conheça os planos de celular da Vip's Móvel: franquias de 10 GB a 80 GB a partir de R$ 39,99/mês.",
     Component: Movel,
+  },
+  {
+    path: '/qual-plano',
+    title: "Qual plano é o seu? Quiz — Vip's Fibra",
+    description: "Responda 5 perguntas rápidas e descubra o plano de internet fibra da Vip's Fibra ideal para a sua casa.",
+    Component: QualPlano,
   },
   {
     path: '/vips-mais',
