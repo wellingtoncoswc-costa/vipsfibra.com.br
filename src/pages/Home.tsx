@@ -11,6 +11,10 @@ import FiberGraphic from '../components/shared/FiberGraphic'
 import HeroBackdrop from '../components/shared/HeroBackdrop'
 import HeroEmblem from '../components/shared/HeroEmblem'
 import WhatsAppIcon from '../components/shared/WhatsAppIcon'
+import HomePlans from '../components/home/HomePlans'
+import Testimonials from '../components/home/Testimonials'
+import Faq from '../components/home/Faq'
+import CoverageCheck from '../components/CoverageCheck'
 
 const SERVICES = [
   {
@@ -90,6 +94,8 @@ export default function Home() {
         </div>
       </section>
 
+      <HomePlans />
+
       {/* Serviços mais procurados */}
       <section className="py-16 gradient-navy">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
@@ -130,7 +136,12 @@ export default function Home() {
       {/* Cobertura teaser */}
       <section className="py-16 gradient-navy">
         <div ref={coverageRef as React.RefObject<HTMLDivElement>} className="section-reveal max-w-7xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-8">Onde a Vip's Fibra chega</h2>
+          <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-3">Tem Vip's Fibra na sua rua?</h2>
+          <p className="text-white/60 mb-8">Digite sua cidade, bairro ou CEP e veja na hora.</p>
+          <div className="mb-10">
+            <CoverageCheck />
+          </div>
+          <p className="text-white/50 text-sm mb-4">Onde a Vip's Fibra chega</p>
           <div className="flex flex-wrap justify-center gap-3 mb-8">
             {coverageLocations.map((city) => (
               <span key={city.name} className="bg-white/10 border border-white/20 text-white text-sm px-4 py-2 rounded-full">
@@ -146,6 +157,10 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      <Testimonials />
+
+      <Faq />
 
       {/* Já é cliente */}
       <section className="py-16 bg-brand-cream">
