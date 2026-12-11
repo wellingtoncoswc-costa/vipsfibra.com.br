@@ -1,5 +1,5 @@
 // Testa o quiz de planos em todas as combinações de respostas.
-// Regra principal: o quiz nunca indica o plano de R$ 69,90.
+// Regra do Wellington: nem o quiz nem a home indicam o plano de R$ 69,90.
 import { createServer } from 'vite'
 
 const server = await createServer({ server: { middlewareMode: true }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true, include: [] } })
@@ -44,6 +44,12 @@ try {
     check(plan && !is6990(plan), `entrada estranha [${weird}]`)
   }
 
+  // A home também não mostra o plano de R$ 69,90.
+  const { homePlans, homeStartingPrice } = await server.ssrLoadModule('/src/data/internetPlans.ts')
+  check(homePlans.length > 0, 'a home ficou sem planos')
+  check(!homePlans.some(is6990), 'a home mostra o plano de R$ 69,90')
+  check(Math.abs(homeStartingPrice - 69.9) > 0.001, 'o título da home usa R$ 69,90')
+
   console.log(`${combos} combinações testadas:`, counts)
 } finally {
   await server.close()
@@ -53,4 +59,4 @@ if (failed) {
   console.error(`${failed} falha(s)`)
   process.exit(1)
 }
-console.log('Quiz OK: nenhum resultado indica o plano de R$ 69,90.')
+console.log('OK: nem o quiz nem a home indicam o plano de R$ 69,90.')

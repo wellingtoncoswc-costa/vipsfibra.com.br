@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import PlanCard from '../shared/PlanCard'
 import QuizTeaser from '../quiz/QuizTeaser'
-import { homePlans, internetPlanWaLink, lowestInternetPrice, formatPrice } from '../../data/internetPlans'
+import { homePlans, internetPlanWaLink, homeStartingPrice, formatPrice } from '../../data/internetPlans'
 
 export default function HomePlans() {
   return (
@@ -10,7 +10,7 @@ export default function HomePlans() {
         <div className="text-center mb-14">
           <span className="text-brand-green font-semibold text-sm uppercase tracking-widest">Internet Fibra</span>
           <h2 className="font-display font-bold text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
-            Fibra a partir de R$ {formatPrice(lowestInternetPrice)}/mês
+            Fibra a partir de R$ {formatPrice(homeStartingPrice)}/mês
           </h2>
           <p className="text-gray-500 max-w-xl mx-auto">
             Wi-Fi e canais de TV em todos os planos. Escolha e assine direto pelo WhatsApp.
